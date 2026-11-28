@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LaneLedger — Student expenses</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="mark">LaneLedger</p>
+      <h1>This month, in rupees.</h1>
+    </div>
+    <p id="api-status" class="status">Checking API…</p>
+  </header>
+
+  <main>
+    <section class="summary" aria-label="Month summary">
+      <div class="total">
+        <p class="label" id="month-label">This month</p>
+        <p class="figure" id="month-total">LKR 0</p>
+        <p class="hint" id="entry-count">0 entries</p>
+      </div>
+      <div id="bars" class="bars"></div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Entries</h2>
+          <div class="filters" id="filters">
+            <button type="button" class="chip on" data-filter="All">All</button>
+            <button type="button" class="chip" data-filter="Food">Food</button>
+            <button type="button" class="chip" data-filter="Transport">Transport</button>
+            <button type="button" class="chip" data-filter="Study">Study</button>
+            <button type="button" class="chip" data-filter="Rent">Rent</button>
+          </div>
+        </div>
+        <ul id="list" class="list"></ul>
+      </div>
+
+      <form id="entry-form" class="panel form">
+        <h2>Add an entry</h2>
+        <label>Note
+          <input id="note" name="note" maxlength="80" placeholder="Kottu dinner" required>
+        </label>
+        <label>Category
+          <select id="category" name="category">
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Study</option>
+            <option>Rent</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Amount (LKR)
+          <input id="amount" name="amount" type="number" min="1" step="1" placeholder="950" required>
+        </label>
+        <button id="add-btn" type="submit">Save entry</button>
+        <p id="toast" class="toast" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

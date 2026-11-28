@@ -1,0 +1,9 @@
+{
+  "name": "laneledger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Student expense tracker. Log spending in LKR, compare categories, and save entries with a Node.js API.",
+  "scripts": {
+    "start": "node backend/server.js"
+  }
+}
